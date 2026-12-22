@@ -1,5 +1,7 @@
 # AVR Tab
 
+[English](#english)
+
 在 Arduino IDE 的 `.ino` 草图里输入 `del`，按 **Tab**，就能在光标下方选择 `delay` 或 `delayMicroseconds`。用 **↑ / ↓** 移动，按 **Enter** 或 **空格** 插入代码。默认参数会自动选中，直接输入新值即可。
 
 **[下载 Windows 安装器（EXE）](https://github.com/Cyrus10098/arduino-avr-tab/raw/refs/heads/main/AVR-Tab-Setup-1.1.0.exe)** · [手动安装包（VSIX）](https://github.com/Cyrus10098/arduino-avr-tab/raw/refs/heads/main/avr-tab-1.1.0.vsix)
@@ -39,3 +41,49 @@
 
 插件按缩写和函数名中的连续字符匹配，忽略大小写。列表也包含 IDE 自带建议，看到同名项时，选择标有 **AVR Tab** 的一项可插入默认参数。列表关闭时空格照常输入，空白行上的 Tab 用于缩进。
 
+---
+
+## English
+
+AVR Tab adds offline code completion to Arduino IDE. In an `.ino` sketch, type `del` and press **Tab** to see suggestions below the cursor. Use **↑ / ↓** to choose `delay` or `delayMicroseconds`, then press **Enter** or **Space**. The default argument is already selected, so you can type a new value immediately.
+
+**[Download the Windows installer (EXE)](https://github.com/Cyrus10098/arduino-avr-tab/raw/refs/heads/main/AVR-Tab-Setup-1.1.0.exe)** · [Download the extension (VSIX)](https://github.com/Cyrus10098/arduino-avr-tab/raw/refs/heads/main/avr-tab-1.1.0.vsix)
+
+Tested on Windows with Arduino IDE 2.3.11, Arduino AVR Boards 1.8.6, and the Arduino Uno board selected. No API key is required.
+
+### Windows installer
+
+1. Close all Arduino IDE windows and run `AVR-Tab-Setup-1.1.0.exe`.
+2. Keep the default folder, `%USERPROFILE%\.arduinoIDE\plugins`, or click **浏览** (Browse) to choose another folder. Arduino IDE may fail to load the extension from a custom folder.
+3. Click **安装** (Install). Reopen Arduino IDE, type `del` inside `loop()`, and press **Tab**.
+
+The installer includes the VSIX file. Before replacing version 1.0.0 or a different file with the same name, it saves a `.bak` copy in the same folder.
+
+The installer is unsigned. Its SHA-256 checksum is `3168067C999FF575D72E06743A47E6CA48F68C295F176C1972091C7C8FEF6D5B`.
+
+### Manual installation and updates (VSIX)
+
+1. Close Arduino IDE and download the VSIX file above. Leave it zipped.
+2. Enter `%USERPROFILE%\.arduinoIDE` in the Windows File Explorer address bar. Open the `plugins` folder or create it if it does not exist.
+3. Move any older AVR Tab package out of that folder, then copy `avr-tab-1.1.0.vsix` into it.
+4. Reopen Arduino IDE, type `del` inside `loop()`, and press **Tab**.
+
+To uninstall, close Arduino IDE, move the VSIX file out of the plugins folder, and restart the IDE.
+
+### Examples
+
+| Type | Inserted code or snippet |
+| --- | --- |
+| `del` | `delay(1000);` or `delayMicroseconds(10);` |
+| `pm` | `pinMode(LED_BUILTIN, OUTPUT);` |
+| `dw` | `digitalWrite(LED_BUILTIN, HIGH);` |
+| `ar` | `analogRead(A0)` |
+| `spl` | `Serial.println("Hello");` |
+| `timer` | A non-blocking timer using `millis()` |
+| `led` | A complete LED blink sketch for an empty file |
+
+Press **Ctrl + Alt + J** to browse all 30 snippets. After inserting a snippet, use **Tab** and **Shift + Tab** to move between placeholders. Press **Esc** to finish. Adjust pin numbers and arguments to match your wiring.
+
+AVR Tab matches abbreviations and any consecutive letters in a function name, regardless of case. The list also includes suggestions from Arduino IDE. If a name appears twice, choose the entry marked **AVR Tab** to insert default arguments. When the list is closed, Space works normally and Tab indents blank lines.
+
+[返回中文介绍](#avr-tab)
